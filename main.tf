@@ -59,7 +59,7 @@ resource "aws_ami_from_instance" "main" {
 }
 
 resource "aws_launch_template" "main" {
-  name = "${local.common_name}-${component}"
+  name = "${local.common_name}-${var.component}"
 
 
   image_id = aws_ami_from_instance.main.id
