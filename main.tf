@@ -25,13 +25,13 @@ resource "terraform_data" "main" {
   }
 
   provisioner "file" {
-    source      = "${path.module}/bootstrap.sh"
+    source      = "bootstrap.sh"
     destination = "/tmp/bootstrap.sh"
   }
 
   provisioner "remote-exec" {
     inline = [
-      "chmod +x /tmp/bootstrap.sh",
+      "chmod +x bootstrap.sh",
       "sudo sh /tmp/bootstrap.sh ${var.component} ${var.environment} ${var.app_version}"
     ]
   }
