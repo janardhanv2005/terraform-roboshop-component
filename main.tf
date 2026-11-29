@@ -121,7 +121,7 @@ resource "aws_autoscaling_group" "main" {
   min_size                  = 1
   health_check_grace_period = 120
   health_check_type         = "ELB"
-  desired_capacity          = 2
+  desired_capacity          = 1
   force_delete              = true
  
  launch_template {
@@ -192,7 +192,7 @@ resource "aws_lb_listener_rule" "main" {
 }
 
 
-resource "terraform_data" "delete" {
+resource "terraform_data" "main_delete" {
   triggers_replace = [
     aws_instance.main.id
   ]
